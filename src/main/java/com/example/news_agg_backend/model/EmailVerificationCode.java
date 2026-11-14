@@ -1,4 +1,3 @@
-
 package com.example.news_agg_backend.model;
 
 import lombok.AllArgsConstructor;
@@ -23,4 +22,5 @@ public class EmailVerificationCode {
     private String email;
     private String codeHash;
     private LocalDateTime expiresAt;
+    private int attempts = 0;
 }
