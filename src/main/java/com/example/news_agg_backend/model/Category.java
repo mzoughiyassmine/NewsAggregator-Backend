@@ -23,7 +23,6 @@ public class Category {
     @Id
     private String id;
 
-    // Nom saisi par l'admin (« Sport », « Économie »…) : c'est lui qu'on affiche
     private String name;
 
     // Version en minuscules du nom, utilisée uniquement pour détecter les doublons.

@@ -6,6 +6,7 @@ import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
 public record SendRegistrationCodeRequest(
+
         @NotBlank(message = "Le nom est obligatoire")
         String name,
 
@@ -15,7 +16,10 @@ public record SendRegistrationCodeRequest(
 
         @NotBlank(message = "Le mot de passe est obligatoire")
         @Size(min = 8, message = "Le mot de passe doit contenir au moins 8 caractères")
-        @Pattern(regexp = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[^A-Za-z0-9\\s])\\S+$", message = "Le mot de passe doit contenir une majuscule, une minuscule, un chiffre et un caractère spécial")
+        @Pattern(
+                regexp = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[^A-Za-z0-9\\s])\\S+$",
+                message = "Le mot de passe doit contenir une majuscule, une minuscule, un chiffre et un caractère spécial"
+        )
         String password
 ) {
 }

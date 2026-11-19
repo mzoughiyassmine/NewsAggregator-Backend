@@ -1,4 +1,3 @@
-
 package com.example.news_agg_backend.dto;
 
 import jakarta.validation.constraints.Email;
@@ -25,8 +24,8 @@ public record RegisterRequest(
         )
         String password,
 
-        @Size(min = 3, message = "Veuillez sélectionner au moins 3 centres d'intérêt")
-        List<String> topicCodes,
+        @Size(min = 3, message = "Veuillez sélectionner au moins 3 catégories")
+        List<String> categoryIds,
 
         @NotBlank(message = "Veuillez sélectionner une langue")
         String language

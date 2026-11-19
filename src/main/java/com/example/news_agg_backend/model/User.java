@@ -9,6 +9,7 @@ import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
 @Document(collection = "users")
@@ -32,15 +33,19 @@ public class User {
 
     private AccountStatus status;
 
+    // Vérification de l'adresse e-mail
     @Builder.Default
     private boolean emailVerified = false;
 
+    // Catégories choisies par le Reader
     @Builder.Default
-    private List<String> topicCodes = List.of();
+    private List<String> categoryIds = new ArrayList<>();
 
+    // Langue choisie par le Reader
     @Builder.Default
     private String language = "fr";
 
+    // Date de création du compte
     @Builder.Default
     private LocalDateTime createdAt = LocalDateTime.now();
 }
