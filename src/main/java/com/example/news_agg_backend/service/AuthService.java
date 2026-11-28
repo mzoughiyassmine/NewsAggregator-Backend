@@ -14,8 +14,10 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -30,6 +32,7 @@ public class AuthService {
     private final JwtService jwtService;
 
     // Connexion Admin
+    @Transactional
     public LoginResponse login(LoginRequest request) {
 
         String email = request.email().trim().toLowerCase();
@@ -62,6 +65,7 @@ public class AuthService {
         );
     }
 
+    @Transactional
     // Finalisation de l'inscription Reader
     public LoginResponse register(RegisterRequest request) {
 
@@ -106,7 +110,7 @@ public class AuthService {
                 .filter(id -> id != null && !id.isBlank())
                 .map(String::trim)
                 .distinct()
-                .toList();
+                .collect(Collectors.toCollection(ArrayList::new));
 
         if (categoryIds.size() < 3) {
             throw new ResponseStatusException(
@@ -147,7 +151,8 @@ public class AuthService {
         }
 
         // Enregistrement des préférences
-        user.setCategoryIds(categoryIds);
+        user.getCategoryIds().clear();
+        user.getCategoryIds().addAll(categoryIds);
         user.setLanguage(language);
         user.setStatus(AccountStatus.ACTIVE);
 

@@ -1,3 +1,4 @@
+
 package com.example.news_agg_backend.dto;
 
 import jakarta.validation.constraints.NotBlank;
@@ -11,7 +12,7 @@ public record CategoryRequest(
         String name,
 
         // Facultatif : une catégorie peut être créée sans mot-clé
-        @Size(max = 20, message = "Une catégorie ne peut pas avoir plus de 20 mots-clés")
-        List<@Size(max = 30, message = "Un mot-clé ne doit pas dépasser 30 caractères") String> keywords
+        @Size(max = 200, message = "Une catégorie ne peut pas avoir plus de 200 mots-clés")
+        List<@Size(max = 50, message = "Un mot-clé ne doit pas dépasser 50 caractères") String> keywords
 ) {
 }

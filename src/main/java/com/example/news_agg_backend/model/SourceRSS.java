@@ -1,16 +1,16 @@
 package com.example.news_agg_backend.model;
 
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import org.springframework.data.annotation.Id;
-import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.time.LocalDateTime;
 
-@Document(collection = "rss_sources")
+@Entity
+@Table(name = "rss_sources")
 @Getter
 @Setter
 @NoArgsConstructor
@@ -19,15 +19,19 @@ import java.time.LocalDateTime;
 public class SourceRSS {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
     private String id;
 
+    @Column(nullable = false)
     private String name;
 
-    // Adresse du flux RSS, par exemple https://exemple.com/rss
+    @Column(nullable = false, unique = true, length = 512)
     private String url;
 
+    @Column(columnDefinition = "TEXT")
     private String description;
 
+    @Enumerated(EnumType.STRING)
     private SourceStatus status;
 
     private LocalDateTime createdAt;

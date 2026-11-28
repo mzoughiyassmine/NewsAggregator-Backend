@@ -1,4 +1,3 @@
-
 package com.example.news_agg_backend.config;
 
 import com.example.news_agg_backend.repository.UserRepository;
@@ -33,6 +32,15 @@ public class SecurityConfig {
                         .sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
 
+                        // Swagger - Public access
+                        .requestMatchers(
+                                "/swagger-ui.html",
+                                "/swagger-ui/**",
+                                "/v3/api-docs/**",
+                                "/v3/api-docs.yaml",
+                                "/webjars/**"
+                        ).permitAll()
+
                         // Public endpoints
                         .requestMatchers(
                                 "/api/test",
@@ -43,7 +51,7 @@ public class SecurityConfig {
                                 "/api/auth/reset-password",
                                 "/api/auth/send-registration-code",
                                 "/api/auth/verify-registration-code",
-                                "/api/topics"
+                                "/api/categories"
                         ).permitAll()
 
                         // Admin endpoints
@@ -57,10 +65,12 @@ public class SecurityConfig {
                 )
                 .exceptionHandling(ex -> ex
                         .authenticationEntryPoint((request, response, e) ->
-                                writeJson(response, HttpServletResponse.SC_UNAUTHORIZED,
+                                writeJson(response,
+                                        HttpServletResponse.SC_UNAUTHORIZED,
                                         "Authentification requise ou token invalide"))
                         .accessDeniedHandler((request, response, e) ->
-                                writeJson(response, HttpServletResponse.SC_FORBIDDEN,
+                                writeJson(response,
+                                        HttpServletResponse.SC_FORBIDDEN,
                                         "Accès refusé"))
                 )
                 .addFilterBefore(

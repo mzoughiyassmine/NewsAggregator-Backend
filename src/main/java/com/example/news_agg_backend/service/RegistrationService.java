@@ -11,6 +11,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.security.SecureRandom;
@@ -33,7 +34,8 @@ public class RegistrationService {
     private final PasswordEncoder passwordEncoder;
     private final EmailService emailService;
 
-    // Première étape : création du compte PENDING et envoi du code
+
+    @Transactional
     public void sendCode(String name, String rawEmail, String rawPassword) {
 
         String email = normalize(rawEmail);
@@ -109,6 +111,7 @@ public class RegistrationService {
         }
     }
 
+    @Transactional
     // Deuxième étape : vérification du code
     public void verifyCode(String rawEmail, String code) {
 

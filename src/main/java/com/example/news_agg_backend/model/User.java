@@ -1,18 +1,18 @@
 package com.example.news_agg_backend.model;
 
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import org.springframework.data.annotation.Id;
-import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-@Document(collection = "users")
+@Entity
+@Table(name = "users")
 @Getter
 @Setter
 @NoArgsConstructor
@@ -21,31 +21,41 @@ import java.util.List;
 public class User {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
     private String id;
 
+    @Column(nullable = false)
     private String name;
 
+    @Column(nullable = false, unique = true)
     private String email;
 
+    @Column(nullable = false)
     private String password;
 
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
     private Role role;
 
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
     private AccountStatus status;
 
-    // Vérification de l'adresse e-mail
     @Builder.Default
     private boolean emailVerified = false;
 
-    // Catégories choisies par le Reader
+    @ElementCollection
+    @CollectionTable(
+            name = "user_categories",
+            joinColumns = @JoinColumn(name = "user_id")
+    )
+    @Column(name = "category_id")
     @Builder.Default
     private List<String> categoryIds = new ArrayList<>();
 
-    // Langue choisie par le Reader
     @Builder.Default
     private String language = "fr";
 
-    // Date de création du compte
     @Builder.Default
     private LocalDateTime createdAt = LocalDateTime.now();
 }

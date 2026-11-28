@@ -29,8 +29,10 @@ public class GlobalExceptionHandler {
     }
 
 
+
     @ExceptionHandler(RuntimeException.class)
     public ResponseEntity<Map<String, String>> handleRuntime(RuntimeException ex) {
+        ex.printStackTrace();
         return ResponseEntity
                 .status(HttpStatus.BAD_REQUEST)
                 .body(Map.of(
@@ -40,5 +42,6 @@ public class GlobalExceptionHandler {
                                 : "Une erreur est survenue."
                 ));
     }
+
 
 }
