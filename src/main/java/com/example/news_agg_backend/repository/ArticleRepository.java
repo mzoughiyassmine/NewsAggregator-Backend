@@ -1,4 +1,3 @@
-
 package com.example.news_agg_backend.repository;
 
 import com.example.news_agg_backend.model.Article;

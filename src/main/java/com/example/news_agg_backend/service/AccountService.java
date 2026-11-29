@@ -11,6 +11,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -18,6 +20,7 @@ public class AccountService {
 
     private final UserRepository userRepository;
     private final CategoryRepository categoryRepository;
+
 
     public ReaderProfileResponse getProfile(String email) {
 
@@ -27,18 +30,30 @@ public class AccountService {
                         "Utilisateur introuvable."
                 ));
 
-        List<String> categoryNames = categoryRepository
-                .findAllById(user.getCategoryIds())
-                .stream()
-                .map(Category::getName)
+        // Récupérer les catégories de la base
+        List<Category> foundCategories =
+                categoryRepository.findAllById(user.getCategoryIds());
+
+        // Associer chaque catégorie à son identifiant
+        Map<String, Category> categoriesById = foundCategories.stream()
+                .collect(Collectors.toMap(Category::getId, category -> category));
+
+        // Reconstituer les deux listes dans le même ordre
+        List<String> validCategoryIds = user.getCategoryIds().stream()
+                .filter(categoriesById::containsKey)
+                .toList();
+
+        List<String> categoryNames = validCategoryIds.stream()
+                .map(id -> categoriesById.get(id).getName())
                 .toList();
 
         return new ReaderProfileResponse(
                 user.getName(),
                 user.getEmail(),
-                user.getCategoryIds(),
+                validCategoryIds,
                 categoryNames,
                 user.getLanguage()
         );
     }
+
 }

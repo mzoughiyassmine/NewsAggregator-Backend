@@ -7,6 +7,7 @@ public record FeedItem(
         String title,
         String link,
         String description,
+        String content,
         LocalDateTime publishedAt,
         String imageUrl
 ) {}

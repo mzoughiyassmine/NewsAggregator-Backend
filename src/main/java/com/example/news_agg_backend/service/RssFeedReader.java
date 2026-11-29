@@ -72,12 +72,27 @@ public class RssFeedReader {
             return null;
         }
 
-        SyndContent content = entry.getDescription();
-        String description = content != null ? clean(content.getValue()) : null;
+        SyndContent descriptionContent = entry.getDescription();
+        String description = descriptionContent != null ? clean(descriptionContent.getValue()) : null;
+        String fullContent = entry.getContents().stream()
+                .map(SyndContent::getValue)
+                .filter(value -> value != null && !value.isBlank())
+                .findFirst()
+                .map(this::clean)
+                .orElse(null);
+
+        if (fullContent == null) {fullContent = description;}
         Date date = entry.getPublishedDate() != null ? entry.getPublishedDate() : entry.getUpdatedDate();
 
-        return new FeedItem(title, link, description, toLocalDateTime(date),
-                ArticleImageExtractor.extract(entry));    }
+        return new FeedItem(
+                title,
+                link,
+                description,
+                fullContent,
+                toLocalDateTime(date),
+                ArticleImageExtractor.extract(entry)
+        );
+    }
 
     private LocalDateTime toLocalDateTime(Date date) {
         return date == null ? null : LocalDateTime.ofInstant(date.toInstant(), ZoneId.systemDefault());

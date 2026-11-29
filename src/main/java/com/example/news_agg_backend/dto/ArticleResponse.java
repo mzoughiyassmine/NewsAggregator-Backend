@@ -9,14 +9,14 @@ public record ArticleResponse(
         String title,
         String link,
         String description,
+        String content,
         LocalDateTime publishedAt,
         String sourceId,
         String sourceName,
         String categoryId,
         String categoryName,
         LocalDateTime collectedAt,
-        String imageUrl   // à la fin des composants du record
-
+        String imageUrl
 ) {
 
     public static ArticleResponse from(Article article) {
@@ -25,13 +25,14 @@ public record ArticleResponse(
                 article.getTitle(),
                 article.getLink(),
                 article.getDescription(),
+                article.getContent(),
                 article.getPublishedAt(),
                 article.getSourceId(),
                 article.getSourceName(),
                 article.getCategoryId(),
                 article.getCategoryName(),
                 article.getCollectedAt(),
-                article.getImageUrl()   // au même endroit dans l'appel du constructeur de from()
+                article.getImageUrl()
         );
     }
 }

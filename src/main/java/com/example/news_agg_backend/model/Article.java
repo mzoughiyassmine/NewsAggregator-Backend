@@ -31,6 +31,9 @@ public class Article {
     @Column(columnDefinition = "TEXT")
     private String description;
 
+    @Column(columnDefinition = "TEXT")
+    private String content;
+
     private LocalDateTime publishedAt;
 
     private String sourceId;
@@ -45,4 +48,6 @@ public class Article {
 
     @Column(length = 2048)
     private String imageUrl;
+
+
 }

@@ -59,22 +59,41 @@ public class ArticleCollectorService {
                 newArticles, failedSources);
     }
 
+
     private int collectFromSource(SourceRSS source, List<Category> categories, Category fallback)
             throws IOException, FeedException {
+
         List<FeedItem> items = feedReader.read(source.getUrl());
         int saved = 0;
+        int updated = 0;
 
         for (FeedItem item : items) {
-            if (articleRepository.existsByLink(item.link())) {
+
+            // Chercher un article déjà enregistré
+            Article existing = articleRepository.findByLink(item.link()).orElse(null);
+
+            // Si l'article existe déjà, compléter son contenu si nécessaire
+            if (existing != null) {
+
+                if (item.content() != null && !item.content().isBlank()
+                        && (existing.getContent() == null || existing.getContent().isBlank())) {
+
+                    existing.setContent(item.content());
+                    articleRepository.save(existing);
+                    updated++;
+                }
+
                 continue;
             }
 
+            // Sinon, enregistrer un nouvel article
             Category category = classify(item, categories, fallback);
 
             Article article = Article.builder()
                     .title(item.title())
                     .link(item.link())
                     .description(item.description())
+                    .content(item.content())
                     .publishedAt(item.publishedAt())
                     .sourceId(source.getId())
                     .sourceName(source.getName())
@@ -88,12 +107,15 @@ public class ArticleCollectorService {
                 articleRepository.save(article);
                 saved++;
             } catch (DuplicateKeyException e) {
-                // Garde-fou : l'article a été enregistré entre le contrôle et la sauvegarde
+                // L'article a été enregistré entre-temps
             }
         }
 
-        log.info("Source « {} » : {} article(s) lu(s), {} nouveau(x)",
-                source.getName(), items.size(), saved);
+        log.info(
+                "Source « {} » : {} article(s) lu(s), {} nouveau(x), {} mis à jour",
+                source.getName(), items.size(), saved, updated
+        );
+
         return saved;
     }
 
